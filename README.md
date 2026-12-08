@@ -2,6 +2,8 @@
 
 Projeto acadêmico em equipe desenvolvido na **Universidade Federal do Piauí (UFPI)**. O pipeline recebe arquivos CSV de vendas por uma API autenticada, preserva os originais no Amazon S3 e registra a estrutura dos dados no AWS Glue Data Catalog. A infraestrutura foi definida com **Terraform** e a função de ingestão foi escrita em **Python**.
 
+> **Versão de portfólio:** esta implementação foi reconstruída a partir da arquitetura e das evidências do Trabalho 3. Usa dados fictícios e não inclui os arquivos da conta AWS utilizada na UFPI.
+
 ## Arquitetura
 
 ```mermaid
@@ -32,7 +34,17 @@ O **Cognito** autentica o usuário e emite o token. O **API Gateway** valida ess
 - **Preservação dos arquivos:** área RAW no S3 com bloqueio de acesso público, versionamento e criptografia em repouso.
 - **Separação entre dados e metadados:** o S3 armazena os arquivos; o Glue Data Catalog registra a estrutura encontrada pelo crawler.
 
-## O que foi validado
+## Como testar esta versão
+
+```sh
+python -m unittest discover -s tests -v
+terraform init -backend=false
+terraform validate
+```
+
+Os testes locais simulam o S3; eles não criam recursos. Para subir o pipeline em uma conta de teste, siga o [guia de demonstração](docs/demonstracao.md). O exemplo de entrada está em [`examples/vendas.csv`](examples/vendas.csv), o código de ingestão em [`lambda/upload.py`](lambda/upload.py) e os testes em [`tests/`](tests/).
+
+## Resultados da demonstração original da UFPI
 
 | Verificação | Resultado observado |
 | --- | --- |
